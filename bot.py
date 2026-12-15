@@ -19,7 +19,7 @@ GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 ADMIN_ID = int(os.environ.get("ADMIN_ID", "0"))
 QR_FILE_ID = os.environ.get("QR_FILE_ID", "")
 
-FREE_LIMIT = 30  # ចំនួនសាកល្បងឥតគិតថ្លៃ ៣០ ដង
+FREE_LIMIT = 30
 
 user_usage = {}
 user_tiers = {}
@@ -256,4 +256,4 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE):
     keyboard = [
         [InlineKeyboardButton(f"✅ អនុម័ត {chosen_plan['name']}", callback_data=f"approve_{user.id}_{chosen_key}")],
         [
-    
+                         
