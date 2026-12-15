@@ -238,22 +238,18 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 parse_mode="Markdown",
             )
 
+    elif data.startswith("reject_"):
+        if query.from_user.id == ADMIN_ID:
+            target_id = int(data.split("_")[1])
+            await query.edit_message_caption(
+                caption=f"❌ **បានបដិសេធវិក្កយបត្ររបស់ ID:** `{target_id}`",
+                parse_mode="Markdown",
+            )
+            await context.bot.send_message(
+                chat_id=target_id,
+                text="❌ **វិក្កយបត្ររបស់អ្នកមិនត្រឹមត្រូវទេ!** សូមពិនិត្យ និងផ្ញើរូបភាពវិក្កយបត្រម្តងទៀត ឬទាក់ទង Admin។",
+                parse_mode="Markdown",
+            )
+
 
 async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    user = update.effective_user
-    photo_file_id = update.message.photo[-1].file_id
-
-    if user.id == ADMIN_ID:
-        await update.message.reply_text(
-            f"🔑 **File ID របស់រូបភាពនេះគឺ៖**\n`{photo_file_id}`",
-            parse_mode="Markdown",
-        )
-        return
-
-    chosen_key = pending_plan.get(user.id, "weak")
-    chosen_plan = PLANS[chosen_key]
-
-    keyboard = [
-        [InlineKeyboardButton(f"✅ អនុម័ត {chosen_plan['name']}", callback_data=f"approve_{user.id}_{chosen_key}")],
-        [
-    
